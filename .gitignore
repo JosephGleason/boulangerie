@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Ruflo runtime (all of it)
+.claude-flow/
+.swarm/
+.claude/memory.db
+ruvector.db
+
+# Generated artifacts
+Menu Boulangerie.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+
+# Build output
+dist/
+build/

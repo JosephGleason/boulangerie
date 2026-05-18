@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boulangerie Bistro & Caf&eacute; | San Juan, Puerto Rico</title>
+  <meta name="description" content="Cocina francesa con alma caribe&ntilde;a en el coraz&oacute;n de San Juan. Desayunos gourmet, platos cl&aacute;sicos franceses y reposter&iacute;a artesanal. Calle Taft, San Juan PR.">
+  <meta property="og:title" content="Boulangerie Bistro & Caf&eacute;">
+  <meta property="og:description" content="Cocina francesa con alma caribe&ntilde;a. Calle Taft, San Juan, Puerto Rico.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --surface: #f5f0e8;
+      --surface-elevated: #faf8f4;
+      --text-primary: #2a2420;
+      --text-secondary: #6e6358;
+      --text-tertiary: #8a8078;
+      --accent: #8b4a3a;
+      --accent-hover: #6f3a2c;
+      --accent-light: #e8cfc5;
+      --border: #d8d0c8;
+      --border-subtle: #e5dfd8;
+
+      --font-display: 'Darker Grotesque', sans-serif;
+      --font-body: 'Figtree', sans-serif;
+      --font-accent: 'EB Garamond', Georgia, serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+      --max-w: 1280px;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+      --space-4xl: 96px;
+      --space-section: clamp(96px, 12vw, 160px);
+    }
+
+    @supports (color: oklch(0.5 0.1 30)) {
+      :root {
+        --surface: oklch(0.97 0.008 75);
+        --surface-elevated: oklch(0.99 0.005 75);
+        --text-primary: oklch(0.18 0.012 55);
+        --text-secondary: oklch(0.45 0.015 55);
+        --text-tertiary: oklch(0.58 0.010 55);
+        --accent: oklch(0.42 0.08 30);
+        --accent-hover: oklch(0.36 0.09 30);
+        --accent-light: oklch(0.88 0.04 30);
+        --border: oklch(0.88 0.012 55);
+        --border-subtle: oklch(0.92 0.008 55);
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ==================== NAV ==================== */
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: var(--space-lg) var(--space-lg);
+      transition: padding 0.4s var(--ease-out-quart);
+    }
+
+    .nav.scrolled {
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: 100px;
+      background: rgba(250, 248, 244, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      transition: box-shadow 0.4s var(--ease-out-quart);
+    }
+
+    @supports (background: color-mix(in oklch, red 50%, blue)) {
+      .nav-inner {
+        background: color-mix(in oklch, var(--surface-elevated) 85%, transparent);
+      }
+    }
+
+    .nav.scrolled .nav-inner {
+      box-shadow: 0 8px 32px rgba(42, 36, 32, 0.06);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-xl);
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.3s var(--ease-out-quart);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.4s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--surface-elevated);
+      background: var(--accent);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: 100px;
+      transition: background 0.3s var(--ease-out-quart), transform 0.2s var(--ease-out-quart);
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      gap: 0;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--text-primary);
+      transition: transform 0.4s var(--ease-out-expo), opacity 0.3s;
+    }
+
+    .nav-toggle span:first-child {
+      margin-bottom: 5px;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(245, 240, 232, 0.96);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-out-expo);
+    }
+
+    .nav-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-overlay a {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo), color 0.3s;
+    }
+
+    .nav-overlay.open a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-overlay.open a:nth-child(1) { transition-delay: 80ms; }
+    .nav-overlay.open a:nth-child(2) { transition-delay: 140ms; }
+    .nav-overlay.open a:nth-child(3) { transition-delay: 200ms; }
+    .nav-overlay.open a:nth-child(4) { transition-delay: 260ms; }
+
+    .nav-overlay a:hover {
+      color: var(--accent);
+    }
+
+    /* ==================== HERO ==================== */
+
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-4xl) var(--space-lg) var(--space-3xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw + 1rem, 11rem);
+      font-weight: 300;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-accent);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .hero-accent-line {
+      width: 64px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-info {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-xl);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .hero-terracotta {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      height: 100%;
+      background: var(--accent);
+      z-index: 1;
+    }
+
+    .hero-terracotta-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+    }
+
+    /* ==================== BUTTONS ==================== */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 100px;
+      transition: background 0.3s var(--ease-out-quart), color 0.3s var(--ease-out-quart), transform 0.2s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart);
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--surface-elevated);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 4px 16px rgba(139, 74, 58, 0.25);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text-secondary);
+      background: rgba(42, 36, 32, 0.03);
+    }
+
+    .btn-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(250, 248, 244, 0.2);
+      font-size: 0.75rem;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(2px) translateY(-1px);
+    }
+
+    /* ==================== INFO STRIP ==================== */
+
+    .info-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .info-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .info-label {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .info-value {
+      font-family: var(--font-accent);
+      font-size: 1.0625rem;
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .info-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    /* ==================== IMAGE BREAK ==================== */
+
+    .image-break {
+      width: 100%;
+      height: clamp(280px, 35vw, 480px);
+      background: var(--accent);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .image-break img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s linear;
+    }
+
+    .image-break:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ==================== MENU ==================== */
+
+    .menu-section {
+      padding: var(--space-section) var(--space-lg);
+    }
+
+    .menu-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: var(--space-4xl);
+    }
+
+    .menu-header-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-top: var(--space-md);
+    }
+
+    .menu-category {
+      margin-bottom: var(--space-4xl);
+    }
+
+    .menu-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-category-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-category-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .menu-category-en {
+      font-family: var(--font-accent);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--text-tertiary);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-3xl);
+      row-gap: 0;
+    }
+
+    .menu-item-block {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .menu-item-name {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .menu-item-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--border);
+      min-width: 16px;
+      margin-bottom: 0.3em;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-accent);
+      font-size: 1.0625rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-item-sub {
+      font-family: var(--font-accent);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--text-tertiary);
+      margin-top: 2px;
+    }
+
+    .menu-item-desc {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      max-width: 55ch;
+      line-height: 1.5;
+    }
+
+    .menu-group-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-xs);
+    }
+
+    .menu-group-sub {
+      font-family: var(--font-accent);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--text-tertiary);
+      font-weight: 400;
+      margin-left: var(--space-sm);
+    }
+
+    .menu-variant .menu-item-name {
+      font-weight: 400;
+      color: var(--text-secondary);
+      padding-left: var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .menu-note {
+      font-family: var(--font-accent);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--text-tertiary);
+      text-align: center;
+      margin-top: var(--space-2xl);
+      max-width: 50ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .menu-sub-header {
+      grid-column: 1 / -1;
+      padding: var(--space-xl) 0 var(--space-sm);
+    }
+
+    .menu-sub-title {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .menu-drinks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .menu-drinks-list {
+      list-style: none;
+    }
+
+    .menu-drinks-list li {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      padding: 4px 0;
+    }
+
+    /* ==================== VISIT ==================== */
+
+    .visit-section {
+      background: var(--accent);
+      padding: var(--space-section) var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visit-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+    }
+
+    .visit-content {
+      color: var(--surface-elevated);
+    }
+
+    .visit-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: var(--space-lg);
+    }
+
+    .visit-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+      color: var(--surface-elevated);
+      margin-bottom: var(--space-xl);
+    }
+
+    .visit-text {
+      font-family: var(--font-accent);
+      font-size: 1.125rem;
+      font-style: italic;
+      color: var(--accent-light);
+      max-width: 40ch;
+      line-height: 1.6;
+      margin-bottom: var(--space-xl);
+    }
+
+    .visit-details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .visit-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .visit-detail-label {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+
+    .visit-detail-value {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--surface-elevated);
+    }
+
+    .visit-actions {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-top: var(--space-xl);
+    }
+
+    .btn-visit {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 100px;
+      background: var(--surface-elevated);
+      color: var(--accent);
+      transition: transform 0.2s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart);
+    }
+
+    .btn-visit:hover {
+      box-shadow: 0 4px 20px rgba(42, 36, 32, 0.2);
+    }
+
+    .btn-visit:active {
+      transform: scale(0.97);
+    }
+
+    .btn-visit-ghost {
+      background: transparent;
+      color: var(--surface-elevated);
+      border: 1px solid rgba(250, 248, 244, 0.3);
+    }
+
+    .btn-visit-ghost:hover {
+      background: rgba(250, 248, 244, 0.1);
+      box-shadow: none;
+    }
+
+    /* ==================== FOOTER ==================== */
+
+    .footer {
+      padding: var(--space-2xl) var(--space-lg);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-lg);
+    }
+
+    .footer-links a {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+      transition: color 0.3s var(--ease-out-quart);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ==================== SCROLL REVEAL ==================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.8s var(--ease-out-expo),
+        transform 0.8s var(--ease-out-expo);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .image-break img {
+        transition: none;
+      }
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+
+    @media (max-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visit-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-terracotta {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .hero {
+        padding-top: 120px;
+        padding-bottom: var(--space-2xl);
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 14vw, 5rem);
+      }
+
+      .hero-terracotta {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 35%;
+        opacity: 0.15;
+      }
+
+      .info-inner {
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
+
+      .info-divider {
+        width: 32px;
+        height: 1px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-category-header {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+
+      .menu-item-name {
+        font-size: 0.875rem;
+      }
+
+      .menu-item-dots {
+        min-width: 8px;
+      }
+
+      .visit-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .visit-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .visit-details {
+        align-items: center;
+      }
+
+      .visit-detail-item {
+        align-items: center;
+      }
+
+      .visit-actions {
+        justify-content: center;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: clamp(2.5rem, 16vw, 4rem);
+      }
+
+      .menu-item {
+        flex-wrap: wrap;
+      }
+
+      .menu-item-dots {
+        display: none;
+      }
+
+      .menu-item-price {
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Principal">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">Boulangerie</a>
+      <div class="nav-links">
+        <a href="#menu">Men&uacute;</a>
+        <a href="#about">Nosotros</a>
+        <a href="#visit">Visita</a>
+      </div>
+      <a href="#visit" class="nav-cta">Reservar <span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
+      <button class="nav-toggle" aria-label="Abrir men&uacute;" aria-expanded="false" aria-controls="nav-overlay">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+    <a href="#menu">Men&uacute;</a>
+    <a href="#about">Nosotros</a>
+    <a href="#visit">Visita</a>
+    <a href="#visit">Reservar</a>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-terracotta" aria-hidden="true">
+      <img
+        class="hero-terracotta-img"
+        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
+        alt=""
+        loading="eager"
+        onerror="this.style.display='none'"
+      >
+    </div>
+    <div class="hero-content">
+      <p class="eyebrow reveal">Calle Taft, San Juan PR</p>
+      <h1 class="hero-title reveal" style="--delay: 80ms">Boulangerie</h1>
+      <p class="hero-subtitle reveal" style="--delay: 160ms">Bistro & Caf&eacute;</p>
+      <div class="hero-accent-line reveal" style="--delay: 240ms" aria-hidden="true"></div>
+      <p class="hero-info reveal" style="--delay: 320ms">Cocina francesa con alma caribe&ntilde;a.<br>Martes a Domingo, 7:00am &ndash; 3:00pm</p>
+      <div class="hero-actions reveal" style="--delay: 400ms">
+        <a href="#menu" class="btn btn-primary">Ver Men&uacute; <span class="btn-arrow" aria-hidden="true">&darr;</span></a>
+        <a href="#visit" class="btn btn-ghost">Vis&iacute;tanos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Info Strip -->
+  <section class="info-strip" id="about" aria-label="Informaci&oacute;n del restaurante">
+    <div class="info-inner reveal">
+      <div class="info-item">
+        <span class="info-label">Horario</span>
+        <span class="info-value">Mar&ndash;Dom 7:00am &ndash; 3:00pm</span>
+      </div>
+      <div class="info-divider" aria-hidden="true"></div>
+      <div class="info-item">
+        <span class="info-label">Ubicaci&oacute;n</span>
+        <span class="info-value">Calle Taft, San Juan PR</span>
+      </div>
+      <div class="info-divider" aria-hidden="true"></div>
+      <div class="info-item">
+        <span class="info-label">Cerrado</span>
+        <span class="info-value">Lunes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Break -->
+  <div class="image-break" role="img" aria-label="Pan artesanal reci&eacute;n horneado">
+    <img
+      src="https://images.unsplash.com/photo-1555507036-ab1f4038024a?auto=format&fit=crop&w=1600&q=80"
+      alt="Croissants dorados y hojaldrados sobre lino"
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  </div>
+
+  <!-- Menu -->
+  <section class="menu-section" id="menu" aria-label="Men&uacute;">
+    <div class="menu-inner">
+      <div class="menu-header reveal">
+        <p class="eyebrow">Nuestro Men&uacute;</p>
+        <h2 class="menu-header-title">La Carte</h2>
+      </div>
+
+      <!-- ===== DESAYUNOS ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Desayunos</h3>
+          <span class="menu-category-en">Breakfast</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Crema de Avena</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$5.50</span>
+            </div>
+            <p class="menu-item-sub">Oatmeal</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Crema de Maizena</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$5.50</span>
+            </div>
+            <p class="menu-item-sub">Cornmeal</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Tostadas</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$3.95</span>
+            </div>
+            <p class="menu-item-sub">Toast</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Huevos Cualquier Estilo</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.95</span>
+            </div>
+            <p class="menu-item-sub">Eggs Any Style</p>
+            <p class="menu-item-desc">Dos huevos con jam&oacute;n, bacon o salchicha, papas salteadas y tostadas</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Huevos Benedictinos</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.85</span>
+            </div>
+            <p class="menu-item-sub">Eggs Benedict</p>
+            <p class="menu-item-desc">Huevos pochados, tocineta canadiense, panecillos ingleses, salsa holandesa</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Huevos Florentinos</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.85</span>
+            </div>
+            <p class="menu-item-sub">Eggs Florentine</p>
+            <p class="menu-item-desc">Huevos pochados, panecillos ingleses, ricotta, espinaca, salsa holandesa</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Huevos Volc&aacute;n</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.85</span>
+            </div>
+            <p class="menu-item-sub">Volcano Eggs</p>
+            <p class="menu-item-desc">Tocineta canadiense, papas majadas, huevos pochados y tostaditas</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Huevos con Espinaca</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.85</span>
+            </div>
+            <p class="menu-item-sub">Eggs with Spinach</p>
+            <p class="menu-item-desc">Papas majadas, huevos pochados, espinaca</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Crab Benedictinos</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.85</span>
+            </div>
+            <p class="menu-item-sub">Crab Benedict</p>
+            <p class="menu-item-desc">Huevos pochados, crab cakes, salsa holandesa</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Benedictinos de Langosta</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$23.85</span>
+            </div>
+            <p class="menu-item-sub">Lobster Benedict</p>
+            <p class="menu-item-desc">Huevos pochados, masitas de langosta en vino blanco, ajo y pur&eacute; de papa</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Tortilla de Camarones</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$18.95</span>
+            </div>
+            <p class="menu-item-sub">Shrimp Omelette</p>
+            <p class="menu-item-desc">Tres camarones jumbo en salsa rosada de crema, tomate y queso cheddar</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Tortilla</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$16.95</span>
+            </div>
+            <p class="menu-item-sub">Create Your Own Omelette</p>
+            <p class="menu-item-desc">Jam&oacute;n, tocineta, salchicha, queso cheddar, suizo, mozzarella, cebolla, tomates, pimientos verdes, setas, jalape&ntilde;o. Ingrediente adicional $1.75</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Steak and Eggs</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$29.85</span>
+            </div>
+            <p class="menu-item-desc">Ribeye a la brasa con dos huevos, papas salteadas y tostadas</p>
+          </div>
+
+          <!-- Pancakes group -->
+          <div class="menu-item-block reveal">
+            <p class="menu-group-title">Panqueques <span class="menu-group-sub">Pancakes</span></p>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Regular</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$10.95</span>
+            </div>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Guineo / Banana</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.95</span>
+            </div>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Manzana / Apple</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.95</span>
+            </div>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Frutas Mixtas</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$14.95</span>
+            </div>
+          </div>
+
+          <!-- French Toast group -->
+          <div class="menu-item-block reveal">
+            <p class="menu-group-title">Tostadas Francesas <span class="menu-group-sub">French Toast</span></p>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Regular</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$11.95</span>
+            </div>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Frutas Mixtas</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$16.95</span>
+            </div>
+          </div>
+
+          <!-- Waffles group -->
+          <div class="menu-item-block reveal">
+            <p class="menu-group-title">Waffles</p>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Regular</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$11.95</span>
+            </div>
+            <div class="menu-item menu-variant">
+              <span class="menu-item-name">Frutas Mixtas</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$16.75</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== APERITIVOS ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Aperitivos</h3>
+          <span class="menu-category-en">Appetizers</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Sopa del D&iacute;a</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$8.25</span>
+            </div>
+            <p class="menu-item-sub">Soup of the Day</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Sopa de Cebolla</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$6.25</span>
+            </div>
+            <p class="menu-item-sub">French Onion Soup</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Cesar Salad</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.95</span>
+            </div>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Mozzarella de B&uacute;fala</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$15.95</span>
+            </div>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Calamares Fritos</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.50</span>
+            </div>
+            <p class="menu-item-sub">Fried Calamari</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Escargot Bourguignon</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.50</span>
+            </div>
+            <p class="menu-item-desc">En mantequilla de ajo</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Coquille St Jacques</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$15.95</span>
+            </div>
+            <p class="menu-item-desc">Salsa de crema gratinada</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Quiche Lorraine</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$10.55</span>
+            </div>
+            <p class="menu-item-desc">Jam&oacute;n, queso suizo y tocineta</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Quiche de Vegetales</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$10.95</span>
+            </div>
+            <p class="menu-item-desc">Espinaca</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== SANDWICHES ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Sandwiches Gourmet</h3>
+          <span class="menu-category-en">Gourmet Sandwiches</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Salm&oacute;n Ahumado</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$18.95</span>
+            </div>
+            <p class="menu-item-sub">Smoked Salmon</p>
+            <p class="menu-item-desc">Lascas de salm&oacute;n con aceitunas negras, alcaparras y huevos hervidos</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Veneciano</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$17.85</span>
+            </div>
+            <p class="menu-item-sub">Venetian</p>
+            <p class="menu-item-desc">Pechuga de pollo empanada, salsa roja y queso mozzarella</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Steak Sandwich</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.95</span>
+            </div>
+            <p class="menu-item-desc">Ribeye salteado con setas, pimientos, cebolla y queso</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Fougasse</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$18.85</span>
+            </div>
+            <p class="menu-item-desc">Prosciutto, albahaca fresca, tomate y mozzarella</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Jam&oacute;n y Queso</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$10.50</span>
+            </div>
+            <p class="menu-item-sub">Ham and Cheese</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Jam&oacute;n, Queso y Huevo</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$12.95</span>
+            </div>
+            <p class="menu-item-sub">Ham, Cheese and Eggs</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Pavo</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$16.85</span>
+            </div>
+            <p class="menu-item-sub">Turkey</p>
+            <p class="menu-item-desc">Pavo desmenuzado con ensalada y queso</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Hamburguesa</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$18.50</span>
+            </div>
+            <p class="menu-item-sub">Hamburger</p>
+            <p class="menu-item-desc">Queso de su preferencia y ensalada</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Hamburguesa Extravaganza</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$19.95</span>
+            </div>
+            <p class="menu-item-desc">En salsa de setas con vino tinto y tres quesos</p>
+          </div>
+
+        </div>
+        <p class="menu-note reveal">Todos los s&aacute;ndwiches incluyen papas fritas</p>
+      </div>
+
+      <!-- ===== PASTA ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Pasta</h3>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Fetuccini Alfredo</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$20.95</span>
+            </div>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Linguini al Vongole</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$25.95</span>
+            </div>
+            <p class="menu-item-desc">Con almejas en vino blanco y aceite oliva</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== POLLO ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Pollo</h3>
+          <span class="menu-category-en">Poultry</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Pechuga a la Plancha</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$22.50</span>
+            </div>
+            <p class="menu-item-sub">Grilled Chicken Breast</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Pechuga en Salsa de Setas</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$25.50</span>
+            </div>
+            <p class="menu-item-sub">Mushroom Cream Sauce</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== CARNES ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Carnes</h3>
+          <span class="menu-category-en">Meats</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Boeuf Bourguignon</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$24.95</span>
+            </div>
+            <p class="menu-item-desc">Trozos de carne cocinados a fuego lento en vino tinto y especias</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Escalopes de Ternera</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$29.50</span>
+            </div>
+            <p class="menu-item-sub">Veal Escalope</p>
+            <p class="menu-item-desc">En salsa de vino blanco y lim&oacute;n</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Cabrito</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$26.95</span>
+            </div>
+            <p class="menu-item-sub">Goat</p>
+            <p class="menu-item-desc">Delicioso guiso de cabrito en su jugo y especias</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Jarrete de Cordero</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$27.95</span>
+            </div>
+            <p class="menu-item-sub">Lamb Shank</p>
+            <p class="menu-item-desc">Pierna de cordero a fuego lento, vino tinto y especias</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Filet Mignon Aux Poivre</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$40.50</span>
+            </div>
+            <p class="menu-item-desc">En salsa cognac, mostaza y pimienta</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Osso Bucco de Ternera</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$43.00</span>
+            </div>
+            <p class="menu-item-desc">Tierno osso bucco cocinado a fuego lento en sus jugos y especias</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== PESCADO ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Pescado</h3>
+          <span class="menu-category-en">Fish</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Salm&oacute;n</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$29.95</span>
+            </div>
+            <p class="menu-item-desc">Filete de salm&oacute;n en salsa de china y almendras</p>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Bouillabaisse de Marseille</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$24.50</span>
+            </div>
+            <p class="menu-item-desc">Guiso costero franc&eacute;s con pescado, mejillones, camarones, tomates y especias</p>
+          </div>
+
+        </div>
+        <p class="menu-note reveal">Todos los platos disponibles con papas fritas, majadas, arroz, ensalada, vegetales mixtos o pasta. Pregunte a su mesero por los pescados frescos del d&iacute;a.</p>
+      </div>
+
+      <!-- ===== BEBIDAS ===== -->
+      <div class="menu-category">
+        <div class="menu-category-header reveal">
+          <h3 class="menu-category-title">Caf&eacute; y Bebidas</h3>
+          <span class="menu-category-en">Coffee &amp; Drinks</span>
+        </div>
+        <div class="menu-grid">
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Caf&eacute; Regular</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$3.25</span>
+            </div>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Cappuccino</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$4.75</span>
+            </div>
+          </div>
+
+          <div class="menu-item-block reveal">
+            <div class="menu-item">
+              <span class="menu-item-name">Mocha</span>
+              <span class="menu-item-dots" aria-hidden="true"></span>
+              <span class="menu-item-price">$4.75</span>
+            </div>
+          </div>
+
+          <!-- Teas/Drinks list -->
+          <div class="menu-item-block reveal" style="grid-column: 1 / -1;">
+            <div class="menu-drinks-grid">
+              <div>
+                <p class="menu-sub-title" style="margin-bottom: 12px;">T&eacute; / Teas</p>
+                <ul class="menu-drinks-list">
+                  <li>Black Tea</li>
+                  <li>Chamomile</li>
+                  <li>Ginger</li>
+                  <li>Manzana con Canela</li>
+                  <li>Lim&oacute;n Ginger</li>
+                </ul>
+              </div>
+              <div>
+                <p class="menu-sub-title" style="margin-bottom: 12px;">Bebidas / Drinks</p>
+                <ul class="menu-drinks-list">
+                  <li>Coca-Cola / Diet Coke / Coke Zero</li>
+                  <li>Sprite</li>
+                  <li>Evian / Perrier</li>
+                  <li>Jugos Naturales</li>
+                </ul>
+              </div>
+              <div>
+                <p class="menu-sub-title" style="margin-bottom: 12px;">Cervezas / Beers</p>
+                <ul class="menu-drinks-list">
+                  <li>Heineken</li>
+                  <li>Medalla</li>
+                  <li>Coors Light</li>
+                  <li>Michelob</li>
+                  <li>Corona</li>
+                  <li>Alhambra</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="menu-note reveal" style="margin-top: var(--space-3xl);">Todos los platos son a base de disponibilidad. El consumo de carnes, aves o mariscos crudos o poco cocidos puede aumentar el riesgo de enfermedades transmitidas por los alimentos.</p>
+
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit-section" id="visit" aria-label="Vis&iacute;tanos">
+    <div class="visit-inner">
+      <div class="visit-content reveal">
+        <p class="visit-eyebrow">Vis&iacute;tanos</p>
+        <h2 class="visit-title">Le esperamos a la mesa</h2>
+        <p class="visit-text">Cocina francesa con alma caribe&ntilde;a, en el coraz&oacute;n de San Juan. Cada plato, preparado con t&eacute;cnica cl&aacute;sica y sabor local.</p>
+        <div class="visit-actions">
+          <a href="https://wa.me/" class="btn-visit" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/" class="btn-visit btn-visit-ghost" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com/" class="btn-visit btn-visit-ghost" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="visit-details reveal" style="--delay: 120ms">
+        <div class="visit-detail-item">
+          <span class="visit-detail-label">Direcci&oacute;n</span>
+          <span class="visit-detail-value">Calle Taft<br>San Juan, Puerto Rico</span>
+        </div>
+        <div class="visit-detail-item">
+          <span class="visit-detail-label">Horario</span>
+          <span class="visit-detail-value">Martes &ndash; Domingo<br>7:00am &ndash; 3:00pm</span>
+        </div>
+        <div class="visit-detail-item">
+          <span class="visit-detail-label">Cerrado</span>
+          <span class="visit-detail-value">Lunes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 Boulangerie Bistro & Caf&eacute;. San Juan, Puerto Rico.</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      var toggle = document.querySelector('.nav-toggle');
+      var overlay = document.getElementById('nav-overlay');
+      var overlayLinks = overlay.querySelectorAll('a');
+
+      var scrolled = false;
+      function onScroll() {
+        var s = window.scrollY > 40;
+        if (s !== scrolled) {
+          scrolled = s;
+          nav.classList.toggle('scrolled', s);
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      function closeMenu() {
+        toggle.setAttribute('aria-expanded', 'false');
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        if (expanded) {
+          closeMenu();
+        } else {
+          toggle.setAttribute('aria-expanded', 'true');
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+
+      overlayLinks.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('revealed'); });
+      }
+    })();
+  </script>
+</body>
+</html>
